@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izaron — Verified Professionals & Errands, On Demand</title>
+<meta name="description" content="Izaron is the on-demand marketplace for verified skill experts and errand agents. Every professional is tested. Every payment is protected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff;--bg2:#F8F8FA;--tx:#111;--tx2:#6B7280;--tx3:#9CA3AF;--ac:#9B7FE8;--acl:#F3EFFE;--gn:#34C759;--dv:#F0F0F2;--sh:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);--shl:0 4px 24px rgba(0,0,0,0.06)}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+.c{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;background:rgba(255,255,255,0.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--dv)}
+nav .c{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:800;letter-spacing:-0.8px;color:var(--tx);text-decoration:none}
+.nl{display:flex;gap:36px;align-items:center}
+.nl a{font-size:14px;font-weight:500;color:var(--tx2);text-decoration:none;transition:color .2s}
+.nl a:hover{color:var(--tx)}
+.nc{background:var(--tx)!important;color:var(--bg)!important;padding:10px 22px;border-radius:10px;font-weight:600!important;transition:opacity .2s}
+.nc:hover{opacity:.8}
+.hero{padding:160px 0 100px;text-align:center}
+.hb{display:inline-flex;align-items:center;gap:8px;background:var(--acl);border-radius:100px;padding:8px 20px;font-size:13px;font-weight:600;color:var(--ac);margin-bottom:28px}
+.hb .dot{width:6px;height:6px;border-radius:50%;background:var(--gn);animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(36px,5.5vw,64px);font-weight:800;letter-spacing:-1.5px;line-height:1.08;margin-bottom:20px}
+.hero h1 .s{color:var(--tx2);font-weight:600}
+.hero .sub{font-size:18px;line-height:1.65;color:var(--tx2);max-width:540px;margin:0 auto 40px}
+.hba{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.bm{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;padding:15px 32px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:inherit}
+.bm:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(155,127,232,.25)}
+.bo{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--tx);padding:15px 32px;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--dv);transition:border-color .2s;font-family:inherit}
+.bo:hover{border-color:var(--tx2)}
+.sv{padding:80px 0 100px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sc{background:var(--bg2);border-radius:20px;padding:48px 40px;border:1px solid var(--dv);transition:box-shadow .3s}
+.sc:hover{box-shadow:var(--shl)}
+.sl{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+.sc h2{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.2;margin-bottom:14px}
+.sc p{font-size:15px;line-height:1.7;color:var(--tx2);margin-bottom:28px;max-width:360px}
+.st{display:flex;flex-wrap:wrap;gap:8px}
+.st span{padding:7px 16px;border-radius:8px;background:var(--bg);border:1px solid var(--dv);font-size:13px;font-weight:500;color:var(--tx2)}
+.nb{padding:60px 0;border-top:1px solid var(--dv);border-bottom:1px solid var(--dv)}
+.nb .c{display:flex;justify-content:space-around;flex-wrap:wrap;gap:32px}
+.ni{text-align:center;min-width:120px}
+.nv{font-size:40px;font-weight:800;letter-spacing:-1.5px}
+.nla{font-size:13px;font-weight:500;color:var(--tx3);margin-top:4px}
+.pb{padding:100px 0}
+.pq{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.5px;line-height:1.4;max-width:680px;margin-bottom:16px;padding-left:28px;border-left:3px solid var(--ac)}
+.pa{font-size:14px;color:var(--tx3);padding-left:28px;margin-bottom:56px}
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.pp h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.pp p{font-size:14px;line-height:1.65;color:var(--tx2)}
+.pp .ln{width:32px;height:2px;background:var(--ac);margin-bottom:16px;border-radius:1px}
+.hw{padding:100px 0;background:var(--bg2);border-top:1px solid var(--dv);border-bottom:1px solid var(--dv)}
+.hw .c{text-align:center}
+.se{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--ac);margin-bottom:14px}
+.sh{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:16px;max-width:560px}
+.hw .sh{margin-left:auto;margin-right:auto}
+.ss{font-size:16px;line-height:1.7;color:var(--tx2);max-width:480px;margin-bottom:56px}
+.hw .ss{margin-left:auto;margin-right:auto}
+.sr{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;text-align:left}
+.sca{background:var(--bg);border-radius:16px;padding:32px 28px;border:1px solid var(--dv)}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:800;margin-bottom:20px}
+.sca h3{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+.sca p{font-size:14px;line-height:1.65;color:var(--tx2)}
+.wy{padding:100px 0}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+.wc{background:var(--bg2);border-radius:16px;padding:32px;border:1px solid var(--dv)}
+.wi{width:44px;height:44px;border-radius:12px;background:var(--acl);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:14px;font-weight:800;color:var(--ac);letter-spacing:-.5px}
+.wc h3{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+.wc p{font-size:14px;line-height:1.65;color:var(--tx2)}
+.ct{padding:100px 0;text-align:center;background:var(--tx);color:var(--bg);border-radius:24px;margin:0 24px 80px}
+.ct h2{font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-1px;line-height:1.12;margin-bottom:16px}
+.ct p{font-size:16px;color:#9CA3AF;max-width:420px;margin:0 auto 40px;line-height:1.6}
+.wf{display:flex;gap:10px;max-width:420px;margin:0 auto}
+.wf input{flex:1;padding:15px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#fff;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s}
+.wf input:focus{border-color:var(--ac)}
+.wf input::placeholder{color:#6B7280}
+.wf button{padding:15px 28px;white-space:nowrap;border-radius:12px}
+.cn{font-size:13px;color:#6B7280;margin-top:14px}
+footer{padding:64px 0 32px;border-top:1px solid var(--dv)}
+.fg{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+.fb .logo{display:block;margin-bottom:14px}
+.fb p{font-size:14px;line-height:1.65;color:var(--tx3);max-width:260px}
+.fc h4{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx);margin-bottom:18px}
+.fc a{display:block;font-size:14px;color:var(--tx2);text-decoration:none;margin-bottom:10px;transition:color .2s}
+.fc a:hover{color:var(--tx)}
+.fbo{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--dv);font-size:13px;color:var(--tx3)}
+.lp{display:none;padding:140px 0 80px;min-height:100vh}
+.lp.active{display:block}
+.lp h1{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:6px}
+.lp .up{font-size:13px;color:var(--tx3);margin-bottom:48px}
+.lp h2{font-size:18px;font-weight:700;margin-top:36px;margin-bottom:10px;letter-spacing:-.3px}
+.lp p,.lp li{font-size:15px;line-height:1.75;color:var(--tx2);margin-bottom:14px}
+.lp ul{padding-left:20px}
+.lb{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ac);text-decoration:none;margin-bottom:28px}
+.lb:hover{text-decoration:underline}
+@media(max-width:768px){.nl a:not(.nc){display:none}.sg{grid-template-columns:1fr}.wg{grid-template-columns:1fr}.sr{grid-template-columns:1fr}.pp{grid-template-columns:1fr;gap:24px}.fg{grid-template-columns:1fr 1fr;gap:32px}.wf{flex-direction:column}.ct{margin:0 16px 64px;padding:64px 24px}.sc{padding:32px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="c"><a href="/" class="logo">izaron</a><div class="nl"><a href="#services">Services</a><a href="#how">How It Works</a><a href="#why">Why Izaron</a><a href="#waitlist" class="nc">Get Early Access</a></div></div></nav>
+<div id="mc">
+<section class="hero"><div class="c"><div class="hb"><span class="dot"></span>Launching in Lagos — Early access open</div><h1>Hire professionals<br>who are proven,<br><span class="s">not promised.</span></h1><p class="sub">Izaron connects you with skill-tested professionals and trusted errand agents. Every worker is verified. Every payment is protected. No exceptions.</p><div class="hba"><a href="#waitlist" class="bm">Join the Waitlist →</a><a href="#how" class="bo">How it works</a></div></div></section>
+<section class="sv" id="services"><div class="c"><div class="sg"><div class="sc"><div class="sl">Skill Experts</div><h2>Vetted trades &amp; professionals</h2><p>Need an electrician, plumber, stylist, or photographer? Every skill expert on Izaron has passed an AI-proctored test in their exact trade. You set the price. They prove their worth.</p><div class="st"><span>Electrician</span><span>Plumber</span><span>Carpenter</span><span>AC Technician</span><span>Hairstylist</span><span>Photographer</span><span>Mechanic</span><span>+65 more</span></div></div><div class="sc"><div class="sl">Errand Agents</div><h2>Delivery &amp; quick tasks, handled</h2><p>Buy fuel, pick up laundry, deliver documents, queue at the embassy. Post your errand with one or multiple stops. Trusted agents accept, you track, and pay only when it's done.</p><div class="st"><span>Shopping</span><span>Pickup &amp; Drop-off</span><span>Document Delivery</span><span>Queue Waiting</span><span>Moving Help</span><span>+more</span></div></div></div></div></section>
+<section class="nb"><div class="c"><div class="ni"><div class="nv">75+</div><div class="nla">Skill categories</div></div><div class="ni"><div class="nv">100%</div><div class="nla">Verified professionals</div></div><div class="ni"><div class="nv">₦0</div><div class="nla">Upfront risk</div></div><div class="ni"><div class="nv">&lt;60s</div><div class="nla">To post a job</div></div></div></section>
+<section class="pb"><div class="c"><p class="pq">"I paid a plumber ₦15,000 upfront from Instagram. He came, made it worse, and blocked my number. That was the last time I trusted a stranger with my money."</p><p class="pa">— A real experience from Lagos, repeated thousands of times daily.</p><div class="pp"><div><div class="ln"></div><h3>No proof of skill</h3><p>Anyone can claim expertise online. Nobody verifies. You find out the truth when the job goes wrong and your money is already gone.</p></div><div><div class="ln"></div><h3>No payment safety</h3><p>You pay upfront and hope for the best. No escrow. No refund mechanism. If they ghost, your money disappears with them.</p></div><div><div class="ln"></div><h3>No accountability</h3><p>Bad work? Damaged property? No system to report, no ratings to warn others, no resolution process. Just silence and a new phone number.</p></div></div></div></section>
+<section class="hw" id="how"><div class="c"><div class="se">How It Works</div><h2 class="sh">Post a job or errand. Get matched. Pay safely.</h2><p class="ss">Whether you need a skill expert or an errand agent, the process takes under 60 seconds.</p><div class="sr"><div class="sca"><div class="sn">1</div><h3>Describe what you need</h3><p>Pick a skill or post an errand. Add locations, set your budget. AI writes the description for you if you want.</p></div><div class="sca"><div class="sn">2</div><h3>Verified workers respond</h3><p>Only professionals who passed identity checks and skill tests see your job. They send offers. You choose the best.</p></div><div class="sca"><div class="sn">3</div><h3>Pay when you're satisfied</h3><p>Your payment is held in escrow. The worker gets paid only after you confirm the job is complete. Disputes resolved in 48 hours.</p></div></div></div></section>
+<section class="wy" id="why"><div class="c"><div class="se">Why Izaron</div><h2 class="sh">We built the trust layer that Nigeria's service economy was missing.</h2><p class="ss">Every feature exists to protect your money, your time, and your safety.</p><div class="wg"><div class="wc"><div class="wi">E</div><h3>Escrow-protected payments</h3><p>Your money is held safely. Professionals are paid only when you approve. No upfront risk, no lost deposits.</p></div><div class="wc"><div class="wi">AI</div><h3>AI-proctored skill testing</h3><p>Every professional passes a unique, AI-generated test specific to their trade and location. No cheating. No faking credentials.</p></div><div class="wc"><div class="wi">ID</div><h3>Identity verification</h3><p>Government ID, live selfie match, and address confirmation. You know exactly who is coming to your door.</p></div><div class="wc"><div class="wi">48h</div><h3>Dispute resolution</h3><p>Something went wrong? Freeze the payment and raise a dispute. Our operations team investigates and resolves within 48 hours.</p></div></div></div></section>
+<section class="ct" id="waitlist"><div class="c"><div class="se" style="color:var(--ac)">Early Access</div><h2>Stop gambling<br>on strangers.</h2><p>Join the waitlist. Be the first to hire professionals and errand agents you can actually trust.</p><form class="wf" onsubmit="hw(event)"><input type="email" placeholder="Your email address" required><button type="submit" class="bm">Join Waitlist</button></form><p class="cn">No spam. One email — when we launch.</p></div></section>
+</div>
+<section class="lp" id="tp"><div class="c"><a href="#" class="lb" onclick="sm()">← Back</a><h1>Terms of Service</h1><p class="up">Last updated: June 2026</p><h2>1. Acceptance</h2><p>By using Izaron, you agree to these Terms. Izaron is operated by Izaron Technologies, 15 Brent Street, Galadimawa, Abuja, Nigeria.</p><h2>2. Service</h2><p>Izaron is an on-demand marketplace connecting customers with verified skill professionals and errand agents. We facilitate connection and escrow payment but are not party to the service agreement between customer and professional.</p><h2>3. Accounts</h2><p>Valid phone number required. Must be 18+. You are responsible for all account activity. We may suspend accounts violating these Terms.</p><h2>4. Payments</h2><p>Payments processed via Flutterwave, held in escrow until job completion. Platform fee deducted from professional payouts. Disputes must be raised within 48 hours.</p><h2>5. Verification</h2><p>Professionals undergo ID verification and AI skill testing. This does not guarantee work quality. Izaron is not liable for damages from services provided.</p><h2>6. Prohibited Conduct</h2><p>No illegal activity, harassment, payment circumvention, fake accounts, or platform interference.</p><h2>7. Liability</h2><p>Platform provided "as is." Total liability limited to fees paid in preceding 12 months. Not liable for indirect or consequential damages.</p><h2>8. Governing Law</h2><p>Nigerian law including NDPR and FCCPA. Disputes resolved by arbitration in Abuja.</p><h2>9. Contact</h2><p><a href="mailto:Legal@izaronglobal.com" style="color:var(--ac)">Legal@izaronglobal.com</a></p></div></section>
+<section class="lp" id="pp"><div class="c"><a href="#" class="lb" onclick="sm()">← Back</a><h1>Privacy Policy</h1><p class="up">Last updated: June 2026</p><h2>1. Controller</h2><p>Izaron Technologies, 15 Brent Street, Galadimawa, Abuja, Nigeria — data controller under NDPR 2019.</p><h2>2. Data Collected</h2><p>Phone number, name, location, payment info (via Flutterwave), identity documents, job history, ratings, device data.</p><h2>3. Use</h2><p>Provide services, match professionals, process payments, verify identities, resolve disputes, send notifications.</p><h2>4. Sharing</h2><p>Flutterwave (payments), Meta (notifications), Google (maps), law enforcement when required. We never sell personal data.</p><h2>5. Retention</h2><p>Account data: life of account + 2 years. Transactions: 7 years. ID documents: encrypted, deleted 30 days post-closure.</p><h2>6. Your Rights</h2><p>Access, correction, deletion, restriction, portability under NDPR. Email <a href="mailto:Legal@izaronglobal.com" style="color:var(--ac)">Legal@izaronglobal.com</a></p><h2>7. Security</h2><p>TLS encryption, row-level database security, server-side secret management.</p><h2>8. Contact</h2><p>DPO: <a href="mailto:Legal@izaronglobal.com" style="color:var(--ac)">Legal@izaronglobal.com</a><br>15 Brent Street, Galadimawa, Abuja, Nigeria</p></div></section>
+<footer><div class="c"><div class="fg"><div class="fb"><a href="/" class="logo">izaron</a><p>The trusted marketplace for verified professionals and errand agents. Built in Abuja, for Nigeria.</p><p style="margin-top:14px;font-size:13px">15 Brent Street, Galadimawa,<br>Abuja, Nigeria</p></div><div class="fc"><h4>Product</h4><a href="#services">Services</a><a href="#how">How It Works</a><a href="#why">Why Izaron</a><a href="#waitlist">Waitlist</a></div><div class="fc"><h4>Legal</h4><a href="#" onclick="sl('t')">Terms of Service</a><a href="#" onclick="sl('p')">Privacy Policy</a></div><div class="fc"><h4>Contact</h4><a href="mailto:info@izaronglobal.com">info@izaronglobal.com</a><a href="mailto:operations@izaronglobal.com">operations@izaronglobal.com</a><a href="mailto:Legal@izaronglobal.com">Legal@izaronglobal.com</a></div></div><div class="fbo"><span>© 2026 Izaron Technologies. All rights reserved.</span><span>Built with conviction in Abuja.</span></div></div></footer>
+<script>
+function sl(p){document.getElementById('mc').style.display='none';document.querySelectorAll('.lp').forEach(e=>e.classList.remove('active'));document.getElementById(p+'p').classList.add('active');window.scrollTo(0,0)}
+function sm(){document.getElementById('mc').style.display='block';document.querySelectorAll('.lp').forEach(e=>e.classList.remove('active'));window.scrollTo(0,0)}
+function hw(e){e.preventDefault();const b=e.target.querySelector('button');b.textContent="You're in ✓";b.style.background='#34C759';e.target.querySelector('input').disabled=true;b.disabled=true}
+</script>
+</body>
+</html>
