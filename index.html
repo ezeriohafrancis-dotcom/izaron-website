@@ -55,30 +55,37 @@ h1{font-size:clamp(50px,8.4vw,112px);max-width:11ch;margin:0 auto 26px}
 .btn-ghost:hover{background:rgba(47,33,80,.05)}
 
 /* phones */
-.phone{position:relative;border-radius:14.5%/7%;padding:1.45%;
-  background:linear-gradient(142deg,#9A93A6 0%,#3C3844 9%,#2A2731 26%,#55505F 49%,#262430 74%,#3E3A47 90%,#8E8799 100%);
-  box-shadow:0 2px 2px rgba(255,255,255,.26) inset,0 -2px 3px rgba(0,0,0,.4) inset,
-             0 34px 60px -18px rgba(29,19,54,.42),0 10px 22px -10px rgba(29,19,54,.26)}
-.screen{position:relative;border-radius:12.6%/6.1%;overflow:hidden;background:#0B0A0F;
-  box-shadow:0 0 0 1.5px #16141C}
-.screen img{display:block;width:100%;height:auto}
-.island{position:absolute;top:1.9%;left:50%;transform:translateX(-50%);width:30%;height:3.25%;
+.phone{position:relative;border-radius:15.4%/7.3%;padding:.5%;
+  background:linear-gradient(135deg,#CFC9D6 0%,#7E7789 8%,#4B4655 20%,#A8A1B3 38%,#55505E 55%,#9C95A8 72%,#4A4554 86%,#C4BED0 100%);
+  box-shadow:0 30px 56px -20px rgba(29,19,54,.4),0 8px 18px -10px rgba(29,19,54,.24)}
+.screen{position:relative;padding:1.45%;background:#08070B;border-radius:14.2%/6.7%}
+.screen img{display:block;width:100%;height:auto;border-radius:12.3%/5.7%}
+.island{position:absolute;top:3.3%;left:50%;transform:translateX(-50%);width:29%;height:3%;
   background:#08070B;border-radius:999px;z-index:2}
-.btn-l,.btn-r{position:absolute;background:linear-gradient(90deg,#2B2833,#6A6475 55%,#302C39);border-radius:2px}
-.btn-l{left:-1.6px;width:2.6px}
-.btn-r{right:-1.6px;width:2.6px;background:linear-gradient(270deg,#2B2833,#6A6475 55%,#302C39)}
-.b1{top:17%;height:3.1%}.b2{top:23%;height:6%}.b3{top:30.6%;height:6%}
-.br{top:23.6%;height:9.4%}
+.btn-l,.btn-r{position:absolute;border-radius:1px;z-index:0}
+.btn-l{left:-1.1px;width:1.8px;background:linear-gradient(90deg,#2F2B38,#8A8396 60%,#4A4554)}
+.btn-r{right:-1.1px;width:1.8px;background:linear-gradient(270deg,#2F2B38,#8A8396 60%,#4A4554)}
+.b1{top:17.4%;height:2.6%}.b2{top:22.8%;height:5.4%}.b3{top:29.6%;height:5.4%}
+.br{top:23.4%;height:8.6%}
 .duo{display:flex;justify-content:center;align-items:flex-end;gap:22px;padding-bottom:0}
 .duo .phone{will-change:transform}
+@media(prefers-reduced-motion:no-preference){
+  .duo .phone:first-child{animation:drift 9s ease-in-out infinite}
+  .duo .phone:last-child{animation:drift 11s ease-in-out infinite -3s}
+  .duo .phone.held,.duo .phone.spring{animation:none}
+}
+@keyframes drift{
+  0%,100%{transform:var(--rest) translateY(0)}
+  50%{transform:var(--rest) translateY(-12px)}
+}
 @media(hover:hover) and (pointer:fine){
   .duo .phone{cursor:grab;touch-action:none}
   .duo .phone.held{cursor:grabbing}
   .duo .phone.spring{transition:transform .72s cubic-bezier(.17,.89,.32,1.28)}
 }
 .duo .phone{width:316px;flex:none}
-.duo .phone:first-child{transform:translateX(16px) rotate(-3.5deg);z-index:2}
-.duo .phone:last-child{transform:translateX(-16px) rotate(3.5deg) translateY(-26px);z-index:1}
+.duo .phone:first-child{--rest:translateX(16px) rotate(-3.5deg);transform:var(--rest);z-index:2}
+.duo .phone:last-child{--rest:translateX(-16px) rotate(3.5deg) translateY(-26px);transform:var(--rest);z-index:1}
 .glow{position:absolute;left:50%;top:22%;width:min(820px,92vw);height:460px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(47,33,80,.1),transparent);filter:blur(36px);z-index:-1;pointer-events:none}
 
 /* alternating feature rows */
@@ -131,8 +138,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .row h2,.row p{max-width:none}
   .row .phone{width:min(300px,76vw)}
   .duo .phone{width:min(240px,42vw)}
-  .duo .phone:first-child{transform:translateX(10px) rotate(-3.5deg)}
-  .duo .phone:last-child{transform:translateX(-10px) rotate(3.5deg) translateY(-16px)}
+  .duo .phone:first-child{--rest:translateX(10px) rotate(-3.5deg)}
+  .duo .phone:last-child{--rest:translateX(-10px) rotate(3.5deg) translateY(-16px)}
   .navlinks a:not(.pill){display:none}
   .hero{padding:124px 0 0}
   .stats .wrap{grid-template-columns:1fr 1fr;gap:34px}
@@ -259,27 +266,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   document.querySelectorAll('.duo .phone').forEach(function(el){
-    var home=getComputedStyle(el).transform, dx=0, dy=0, sx=0, sy=0, on=false;
+    var rest=getComputedStyle(el).getPropertyValue('--rest').trim();
+    var dx=0,dy=0,sx=0,sy=0,on=false;
     el.addEventListener('pointerdown',function(e){
-      on=true; sx=e.clientX-dx; sy=e.clientY-dy;
+      on=true; sx=e.clientX; sy=e.clientY; dx=0; dy=0;
       el.classList.add('held'); el.classList.remove('spring');
-      el.style.zIndex=9; el.setPointerCapture(e.pointerId);
+      el.style.transform=rest; el.style.zIndex=9;
+      el.setPointerCapture(e.pointerId); e.preventDefault();
     });
     el.addEventListener('pointermove',function(e){
       if(!on) return;
-      dx=e.clientX-sx; dy=e.clientY-sy;
       var lim=190;
-      dx=Math.max(-lim,Math.min(lim,dx)); dy=Math.max(-lim,Math.min(lim,dy));
-      el.style.transform=home+' translate('+dx+'px,'+dy+'px)';
+      dx=Math.max(-lim,Math.min(lim,e.clientX-sx));
+      dy=Math.max(-lim,Math.min(lim,e.clientY-sy));
+      el.style.transform=rest+' translate('+dx+'px,'+dy+'px)';
     });
-    var rest=function(){
+    var rel=function(){
       if(!on) return;
-      on=false; dx=0; dy=0;
+      on=false;
       el.classList.remove('held'); el.classList.add('spring');
-      el.style.transform=home;
-      setTimeout(function(){el.style.zIndex=''},760);
+      el.style.transform=rest;
+      setTimeout(function(){
+        el.classList.remove('spring'); el.style.transform=''; el.style.zIndex='';
+      },760);
     };
-    el.addEventListener('pointerup',rest); el.addEventListener('pointercancel',rest);
+    el.addEventListener('pointerup',rel); el.addEventListener('pointercancel',rel);
   });
 })();
 function joined(e){e.preventDefault();var b=e.target.querySelector('button');b.textContent='You are on the list';b.style.background='#1F9D55';b.disabled=true;e.target.querySelector('input').disabled=true;return false}
