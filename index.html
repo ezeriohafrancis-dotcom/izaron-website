@@ -55,13 +55,19 @@ h1{font-size:clamp(50px,8.4vw,112px);max-width:11ch;margin:0 auto 26px}
 .btn-ghost:hover{background:rgba(47,33,80,.05)}
 
 /* phones */
-.phone{position:relative;border-radius:15.4%/7.3%;padding:.5%;
+.phone{position:relative;container-type:inline-size;border-radius:15.4%/7.3%;padding:.5%;
   background:linear-gradient(135deg,#CFC9D6 0%,#7E7789 8%,#4B4655 20%,#A8A1B3 38%,#55505E 55%,#9C95A8 72%,#4A4554 86%,#C4BED0 100%);
   box-shadow:0 30px 56px -20px rgba(29,19,54,.4),0 8px 18px -10px rgba(29,19,54,.24)}
 .screen{position:relative;padding:1.45%;background:#08070B;border-radius:14.2%/6.7%}
 .screen img{display:block;width:100%;height:auto;border-radius:12.3%/5.7%}
 .island{position:absolute;top:3.3%;left:50%;transform:translateX(-50%);width:29%;height:3%;
-  background:#08070B;border-radius:999px;z-index:2}
+  background:#08070B;border-radius:999px;z-index:3}
+.status{position:absolute;top:3.5%;left:0;right:0;z-index:2;display:flex;align-items:center;
+  justify-content:space-between;padding:0 8.5%;color:#0D0B14;
+  font-family:var(--body);font-weight:600;font-size:3.1cqw;letter-spacing:.01em;pointer-events:none}
+.status .t{font-size:1.3em;font-weight:700;letter-spacing:-.02em}
+.status .i{display:flex;align-items:center;gap:.45em}
+.status svg{display:block;height:1em;width:auto}
 .btn-l,.btn-r{position:absolute;border-radius:1px;z-index:0}
 .btn-l{left:-1.1px;width:1.8px;background:linear-gradient(90deg,#2F2B38,#8A8396 60%,#4A4554)}
 .btn-r{right:-1.1px;width:1.8px;background:linear-gradient(270deg,#2F2B38,#8A8396 60%,#4A4554)}
@@ -178,8 +184,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   </div>
   <div class="glow"></div>
   <div class="duo">
-    <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/home.jpg" alt="The Izaron home screen, with Skill Experts and Errand side by side"></div></div>
-    <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/keep.jpg" alt="A job showing a budget of 1,500 naira and a take home of 1,275 naira" loading="lazy"></div></div>
+    <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/home.jpg" alt="The Izaron home screen, with Skill Experts and Errand side by side"></div></div>
+    <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/keep.jpg" alt="A job showing a budget of 1,500 naira and a take home of 1,275 naira" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -189,7 +195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>Say it. Don't type it.</h2>
     <p>Record a voice note, drop a pin, add as many stops and agents as the job needs.</p>
   </div>
-  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/post.jpg" alt="Posting an errand with a voice note, reference photos and thirteen agents at one location" loading="lazy"></div></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/post.jpg" alt="Posting an errand with a voice note, reference photos and thirteen agents at one location" loading="lazy"></div></div>
 </div></section>
 
 <section class="row flip"><div class="wrap">
@@ -198,7 +204,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>They see what they keep.</h2>
     <p>Every worker knows their take home before they accept. No deductions anybody has to guess at.</p>
   </div>
-  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/keep.jpg" alt="A job detail screen reading You keep 1,275 naira after 225 naira service fee" loading="lazy"></div></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/keep.jpg" alt="A job detail screen reading You keep 1,275 naira after 225 naira service fee" loading="lazy"></div></div>
 </div></section>
 
 <section class="row" id="checks"><div class="wrap">
@@ -207,7 +213,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>Nobody works unchecked.</h2>
     <p>Government ID, a matching selfie, a real address, a bank account in their own name, and a written test in their trade.</p>
   </div>
-  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/becomepro.jpg" alt="The professional onboarding checklist, with verification before any work" loading="lazy"></div></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/becomepro.jpg" alt="The professional onboarding checklist, with verification before any work" loading="lazy"></div></div>
 </div></section>
 
 <section class="row flip" id="trades"><div class="wrap">
@@ -216,7 +222,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>On the way. Arrived. Done.</h2>
     <p>You follow every stage, message or call without sharing your number, and see proof when the work is finished.</p>
   </div>
-  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/arrived.jpg" alt="Live job tracking showing On the way, Arrived, In progress and Completed" loading="lazy"></div></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/arrived.jpg" alt="Live job tracking showing On the way, Arrived, In progress and Completed" loading="lazy"></div></div>
 </div></section>
 
 <section class="row"><div class="wrap">
@@ -225,7 +231,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>Pay when it's done.</h2>
     <p>No deposit. Nothing held. You pay the person who did the work, once you have seen it.</p>
   </div>
-  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/done.jpg" alt="A completed job, with the line the customer pays you when the job is done" loading="lazy"></div></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><span class="status"><span class="t">9:41</span><span class="i"><svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><path d="M6.3 9.7a2.6 2.6 0 0 1 3.4 0"/></svg><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="21" height="10.4" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="2" fill="currentColor"/><path d="M23.4 4.3v3.4a2.1 2.1 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".4"/></svg></span></span><img src="/shots/done.jpg" alt="A completed job, with the line the customer pays you when the job is done" loading="lazy"></div></div>
 </div></section>
 
 <section class="quote"><div class="wrap">
