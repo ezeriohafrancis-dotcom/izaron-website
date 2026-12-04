@@ -3,238 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Izaron — Errands run and trades done, by people you can check</title>
-<meta name="description" content="Izaron connects you with errand agents and skilled professionals whose identity is verified and whose skill is tested. See who they are before they arrive. Pay when the work is done.">
-<meta property="og:title" content="Izaron — Errands run and trades done, by people you can check">
-<meta property="og:description" content="Verified errand agents and skill-tested professionals. See who they are before they arrive. Pay when the work is done.">
+<title>Izaron — Verified people, on demand</title>
+<meta name="description" content="Errands and trades, by people whose ID, address, bank account and skill are checked before they can work. See who is coming. Pay when it is done.">
+<meta property="og:title" content="Izaron — Verified people, on demand">
+<meta property="og:description" content="Errands and trades, by people whose ID, address, bank account and skill are checked before they can work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-
 :root{
-  --ink:#0D0917;
-  --ink2:#15102A;
+  --ink:#0A0713;--lav:#9B7FE8;--lav2:#CDBDF9;--gold:#F2B134;
+  --tx:#FAF9FD;--tx2:#A49BC2;--tx3:#6B6391;
+  --edge:rgba(255,255,255,.1);--edge2:rgba(255,255,255,.2);
   --glass:rgba(255,255,255,.055);
-  --glass2:rgba(255,255,255,.085);
-  --edge:rgba(255,255,255,.11);
-  --edge2:rgba(255,255,255,.18);
-  --lav:#9B7FE8;
-  --lav2:#C7B5F7;
-  --gold:#F2B134;
-  --tx:#F6F4FB;
-  --tx2:#A79FC0;
-  --tx3:#6E6690;
-  --ok:#4ADE80;
-  --w:1180px;
   --disp:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   --body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
 }
-
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-section[id],div[id]{scroll-margin-top:96px}
-body{
-  font-family:var(--body);background:var(--ink);color:var(--tx);
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
+section[id]{scroll-margin-top:90px}
+body{font-family:var(--body);background:var(--ink);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(1000px 700px at 50% -12%,rgba(155,127,232,.26),transparent 60%),
+  radial-gradient(760px 620px at 92% 44%,rgba(242,177,52,.07),transparent 62%),
+  radial-gradient(820px 640px at 2% 72%,rgba(96,56,180,.2),transparent 64%),var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.stat{font-family:var(--disp);font-weight:700;letter-spacing:-.034em;line-height:1}
 
-/* the field behind the glass */
-body::before{
-  content:"";position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(900px 620px at 72% -8%,rgba(155,127,232,.30),transparent 62%),
-    radial-gradient(700px 520px at 6% 24%,rgba(74,45,138,.34),transparent 64%),
-    radial-gradient(760px 600px at 88% 78%,rgba(242,177,52,.10),transparent 66%),
-    var(--ink);
-}
-body::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-  background-size:72px 72px;
-  mask-image:radial-gradient(1100px 760px at 50% 0%,#000 25%,transparent 78%);
-  -webkit-mask-image:radial-gradient(1100px 760px at 50% 0%,#000 25%,transparent 78%);
-}
-
-.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
-
-h1,h2,h3,.num{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1.04}
-
-/* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:80;padding:18px 0;transition:background .25s,border-color .25s,backdrop-filter .25s;border-bottom:1px solid transparent}
-.nav.stuck{background:rgba(13,9,23,.72);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-bottom-color:rgba(255,255,255,.07)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.mark{font-family:var(--disp);font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--tx);text-decoration:none}
-.navlinks{display:flex;align-items:center;gap:30px}
-.navlinks a{font-size:14.5px;font-weight:500;color:var(--tx2);text-decoration:none;transition:color .18s}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:90;padding:16px 0;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+.nav.stuck{background:rgba(10,7,19,.74);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom-color:var(--edge)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mark{font-family:var(--disp);font-size:22px;font-weight:800;letter-spacing:-.045em;color:var(--tx);text-decoration:none}
+.navlinks{display:flex;align-items:center;gap:28px}
+.navlinks a{font-size:14px;font-weight:500;color:var(--tx2);text-decoration:none}
 .navlinks a:hover{color:var(--tx)}
-.pill{
-  background:var(--glass2);border:1px solid var(--edge2);color:var(--tx);
-  padding:10px 20px;border-radius:999px;font-weight:600;font-size:14.5px;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .18s,border-color .18s;
-}
-.pill:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:var(--tx)}
+.pill{background:rgba(255,255,255,.1);border:1px solid var(--edge2);color:var(--tx);padding:9px 18px;border-radius:999px;font-weight:600;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill:hover{background:rgba(255,255,255,.17)}
 
-/* ---------- hero ---------- */
-.hero{padding:164px 0 88px}
-.hero .wrap{display:grid;grid-template-columns:1.04fr .96fr;gap:64px;align-items:center}
-.live{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--tx2);margin-bottom:26px}
-.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.14);font-style:normal}
-h1{font-size:clamp(42px,5.6vw,70px);margin-bottom:24px}
-.lede{font-size:18.5px;line-height:1.62;color:var(--tx2);max-width:30em;margin-bottom:36px}
-.actions{display:flex;gap:13px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  font-family:var(--body);font-size:15.5px;font-weight:700;text-decoration:none;cursor:pointer;
-  padding:15px 30px;border-radius:14px;border:1px solid transparent;transition:transform .14s,box-shadow .18s,background .18s;
-}
-.btn-main{background:var(--lav);color:#15102A;box-shadow:0 10px 32px rgba(155,127,232,.28)}
-.btn-main:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(155,127,232,.38)}
-.btn-ghost{background:var(--glass);border-color:var(--edge2);color:var(--tx);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.btn-ghost:hover{background:var(--glass2)}
+/* hero */
+.hero{padding:150px 0 0;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);margin-bottom:28px}
+.tag i{width:6px;height:6px;border-radius:50%;background:#4ADE80;font-style:normal}
+h1{font-size:clamp(50px,8.4vw,112px);max-width:11ch;margin:0 auto 26px}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:var(--tx2);max-width:34ch;margin:0 auto 38px;line-height:1.5}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:76px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--body);font-size:15.5px;font-weight:700;text-decoration:none;cursor:pointer;padding:15px 30px;border-radius:999px;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s}
+.btn-main{background:var(--lav);color:#120C22;box-shadow:0 12px 40px rgba(155,127,232,.3)}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 16px 52px rgba(155,127,232,.42)}
+.btn-ghost{background:var(--glass);border-color:var(--edge2);color:var(--tx);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
 
-/* ---------- the feed demo ---------- */
-.demo{
-  background:var(--glass);border:1px solid var(--edge);border-radius:26px;
-  backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);
-  padding:22px;box-shadow:0 30px 70px rgba(5,2,15,.5);
-}
-.demo-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding:0 4px}
-.demo-top b{font-family:var(--disp);font-size:16px;font-weight:700;letter-spacing:-.02em}
-.demo-top span{font-size:12.5px;color:var(--tx3)}
-.job{
-  background:rgba(255,255,255,.045);border:1px solid var(--edge);border-radius:17px;padding:17px 18px;
-  opacity:0;transform:translateY(14px);animation:rise .62s cubic-bezier(.2,.75,.3,1) forwards;
-}
-.job + .job{margin-top:11px}
-.job:nth-of-type(1){animation-delay:.18s}
-.job:nth-of-type(2){animation-delay:.34s}
-@keyframes rise{to{opacity:1;transform:none}}
-.job-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:5px}
-.job-head b{font-family:var(--disp);font-size:16.5px;font-weight:700;letter-spacing:-.02em}
-.job-head em{font-style:normal;font-size:12px;color:var(--tx3)}
-.job-where{font-size:13.5px;color:var(--tx2);margin-bottom:13px}
-.job-meta{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--lav2);margin-bottom:14px}
-.job-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.07)}
-.price{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.03em}
-.keep{font-size:12.5px;color:var(--gold);margin-top:3px;font-weight:600}
-.take{
-  background:rgba(255,255,255,.1);border:1px solid var(--edge2);color:var(--tx);
-  font-size:13.5px;font-weight:600;padding:9px 17px;border-radius:11px;white-space:nowrap;
-}
-.demo-note{display:flex;gap:9px;align-items:flex-start;margin-top:17px;padding:0 4px;font-size:12.5px;line-height:1.55;color:var(--tx3)}
-.demo-note svg{flex:none;margin-top:2px}
+/* phones */
+.phone{position:relative;border-radius:40px;padding:7px;background:linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 36%,rgba(255,255,255,.1));box-shadow:0 44px 110px rgba(3,1,10,.72),0 0 0 1px rgba(255,255,255,.05)}
+.phone img{display:block;width:100%;height:auto;border-radius:33px}
+.duo{display:flex;justify-content:center;align-items:flex-end;gap:0;padding-bottom:0}
+.duo{gap:22px}
+.duo .phone{width:316px;flex:none}
+.duo .phone:first-child{transform:translateX(16px) rotate(-3.5deg);z-index:2}
+.duo .phone:last-child{transform:translateX(-16px) rotate(3.5deg) translateY(-26px);z-index:1}
+.glow{position:absolute;left:50%;top:14%;width:min(760px,88vw);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(155,127,232,.4),transparent);filter:blur(30px);z-index:-1;pointer-events:none}
 
-/* ---------- the problem ---------- */
-.problem{padding:84px 0}
-.problem .wrap{max-width:900px}
-blockquote{
-  font-family:var(--disp);font-size:clamp(23px,3vw,34px);font-weight:600;line-height:1.32;
-  letter-spacing:-.02em;color:var(--tx);padding-left:30px;border-left:2px solid var(--lav);max-width:22em;
-}
-.attrib{font-size:14px;color:var(--tx3);padding-left:32px;margin-top:18px}
-.faults{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:54px}
-.faults h3{font-size:16.5px;font-weight:700;margin-bottom:7px}
-.faults p{font-size:14.5px;line-height:1.62;color:var(--tx2)}
+/* alternating feature rows */
+.row{padding:92px 0}
+.row .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.row.flip .copy{order:2}
+.row h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:20px;max-width:13ch}
+.row p{font-size:19px;color:var(--tx2);max-width:30ch;line-height:1.5}
+.row .phone{width:312px;margin:0 auto}
+.kicker{font-family:var(--body);font-size:14px;font-weight:600;color:var(--lav2);margin-bottom:16px}
 
-/* ---------- the two sides ---------- */
-.sides{padding:40px 0 96px}
-.sides .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.side{
-  background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:38px 34px;
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-}
-.side h2{font-size:28px;margin-bottom:12px}
-.side > p{font-size:15.5px;line-height:1.68;color:var(--tx2);margin-bottom:26px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{
-  font-size:13px;font-weight:500;color:var(--tx2);
-  padding:7px 14px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid var(--edge);
-}
-.soon{color:var(--tx3);border-style:dashed}
+/* quote */
+.quote{padding:118px 0;text-align:center}
+.quote blockquote{font-family:var(--disp);font-size:clamp(28px,4.2vw,56px);font-weight:600;line-height:1.18;letter-spacing:-.03em;max-width:17ch;margin:0 auto 24px}
+.quote cite{font-style:normal;font-size:15px;color:var(--tx3)}
 
-/* ---------- verification ---------- */
-.check{padding:96px 0;border-top:1px solid rgba(255,255,255,.07)}
-.check .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
-.check .wrap > div:first-child{position:sticky;top:132px}
-h2.big{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px;max-width:13em}
-.say{font-size:16.5px;line-height:1.7;color:var(--tx2);max-width:34em}
-.steps{list-style:none}
-.steps li{display:flex;gap:18px;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.steps li:last-child{border-bottom:0}
-.tick{
-  flex:none;width:26px;height:26px;border-radius:50%;margin-top:1px;
-  background:rgba(155,127,232,.16);border:1px solid rgba(155,127,232,.4);
-  display:flex;align-items:center;justify-content:center;
-}
-.steps b{display:block;font-family:var(--disp);font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:3px}
-.steps p{font-size:14.5px;line-height:1.6;color:var(--tx2)}
+/* stats */
+.stats{padding:72px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.stat{font-size:clamp(32px,3.6vw,50px);margin-bottom:8px}
+.stats p{font-size:13.5px;color:var(--tx3);line-height:1.45}
 
-/* ---------- how ---------- */
-.how{padding:96px 0;border-top:1px solid rgba(255,255,255,.07)}
-.how h2.big{margin-bottom:56px}
-.track{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.stepcard{position:relative;padding-top:26px;border-top:2px solid rgba(255,255,255,.1)}
-.stepcard::before{content:"";position:absolute;top:-2px;left:0;width:46px;height:2px;background:var(--lav)}
-.stepcard .n{font-family:var(--disp);font-size:13px;font-weight:700;color:var(--lav);margin-bottom:10px}
-.stepcard h3{font-size:19px;margin-bottom:9px}
-.stepcard p{font-size:14.5px;line-height:1.65;color:var(--tx2)}
-
-/* ---------- facts ---------- */
-.facts{padding:56px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.fact .num{font-size:36px;font-weight:700;letter-spacing:-.04em;margin-bottom:5px}
-.fact p{font-size:13.5px;color:var(--tx3);line-height:1.5}
-
-/* ---------- waitlist ---------- */
-.join{padding:104px 0 88px}
-.join .wrap{max-width:720px;text-align:center}
-.join h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:16px}
-.join > .wrap > p{font-size:17px;color:var(--tx2);max-width:30em;margin:0 auto 38px;line-height:1.6}
-form{display:flex;gap:11px;max-width:470px;margin:0 auto}
-input[type=email]{
-  flex:1;min-width:0;font-family:var(--body);font-size:15.5px;color:var(--tx);
-  background:var(--glass);border:1px solid var(--edge2);border-radius:14px;padding:15px 19px;outline:none;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .18s;
-}
+/* join */
+.join{padding:124px 0 104px;text-align:center}
+.join h2{font-size:clamp(36px,5.6vw,72px);max-width:13ch;margin:0 auto 20px}
+.join .sub{font-size:18px;color:var(--tx2);max-width:34ch;margin:0 auto 38px}
+form{display:flex;gap:11px;max-width:480px;margin:0 auto}
+input[type=email]{flex:1;min-width:0;font-family:var(--body);font-size:15.5px;color:var(--tx);background:var(--glass);border:1px solid var(--edge2);border-radius:999px;padding:15px 24px;outline:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 input[type=email]::placeholder{color:var(--tx3)}
 input[type=email]:focus{border-color:var(--lav)}
-.fineprint{font-size:13px;color:var(--tx3);margin-top:16px}
+.fine{font-size:13px;color:var(--tx3);margin-top:16px}
 
-/* ---------- footer ---------- */
-footer{padding:64px 0 36px;border-top:1px solid rgba(255,255,255,.07)}
-.fcols{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:52px}
-.fcols p{font-size:14px;line-height:1.65;color:var(--tx3);max-width:25em;margin-top:14px}
-.fcol h4{font-family:var(--disp);font-size:14px;font-weight:700;color:var(--tx);margin-bottom:16px;letter-spacing:-.01em}
-.fcol a{display:block;font-size:14px;color:var(--tx2);text-decoration:none;margin-bottom:11px;transition:color .18s}
+/* footer */
+footer{padding:60px 0 34px;border-top:1px solid var(--edge)}
+.fcols{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.3fr;gap:40px;margin-bottom:48px}
+.fcols .about{font-size:14px;color:var(--tx3);max-width:24ch;margin-top:14px;line-height:1.6}
+.fcol h4{font-family:var(--disp);font-size:14px;font-weight:700;margin-bottom:16px;letter-spacing:-.02em}
+.fcol a{display:block;font-size:14px;color:var(--tx2);text-decoration:none;margin-bottom:11px}
 .fcol a:hover{color:var(--tx)}
-.fbase{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:var(--tx3)}
+.fbase{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--edge);font-size:13px;color:var(--tx3)}
 
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lav2);outline-offset:3px;border-radius:8px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lav2);outline-offset:3px}
 
-@media(max-width:940px){
-  .hero .wrap,.check .wrap{grid-template-columns:1fr;gap:40px}
-  .check .wrap > div:first-child{position:static}
-  .sides .wrap{grid-template-columns:1fr}
-  .faults,.track{grid-template-columns:1fr;gap:28px}
-  .facts .wrap{grid-template-columns:1fr 1fr;gap:30px}
-  .fcols{grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:900px){
+  .row{padding:84px 0}
+  .row .wrap{grid-template-columns:1fr;gap:44px}
+  .row.flip .copy{order:0}
+  .row h2,.row p{max-width:none}
+  .row .phone{width:min(300px,76vw)}
+  .duo .phone{width:min(240px,42vw)}
+  .duo .phone:first-child{transform:translateX(10px) rotate(-3.5deg)}
+  .duo .phone:last-child{transform:translateX(-10px) rotate(3.5deg) translateY(-16px)}
   .navlinks a:not(.pill){display:none}
-  .hero{padding:132px 0 76px}
-  .problem,.check,.how,.sides{padding:72px 0}
+  .hero{padding:124px 0 0}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:34px}
+  .fcols{grid-template-columns:1fr 1fr;gap:32px}
+  .quote,.join{padding:84px 0}
 }
 @media(max-width:560px){
   .wrap{padding:0 20px}
-  .actions{flex-direction:column;align-items:stretch}
-  .btn{width:100%}
   form{flex-direction:column}
-  .facts .wrap{grid-template-columns:1fr 1fr;gap:24px}
+  .cta{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .job{animation:none;opacity:1;transform:none}
-  .btn,.pill,.navlinks a,.fcol a{transition:none}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -242,213 +134,108 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <nav class="nav"><div class="wrap">
   <a href="/" class="mark">izaron</a>
   <div class="navlinks">
-    <a href="#errands">Errands</a>
-    <a href="#skills">Skills</a>
-    <a href="#how">How it works</a>
+    <a href="#errands">Errands</a><a href="#trades">Trades</a><a href="#checks">Verification</a>
     <a href="#join" class="pill">Join the waitlist</a>
   </div>
 </div></nav>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <p class="live"><i></i>Launching in Lagos</p>
-    <h1>Hand it to someone you can actually check.</h1>
-    <p class="lede">Errands run and trades done by people whose identity we verify and whose skill we test. You see who is coming before they arrive, and nobody is paid until the work is finished.</p>
-    <div class="actions">
+<section class="hero">
+  <div class="wrap">
+    <p class="tag"><i></i>Launching in Lagos</p>
+    <h1>Verified people, on demand.</h1>
+    <p class="sub">Errands and trades, by people whose ID, address, bank account and skill are checked before they can work.</p>
+    <div class="cta">
       <a href="#join" class="btn btn-main">Join the waitlist</a>
-      <a href="#how" class="btn btn-ghost">See how it works</a>
+      <a href="#errands" class="btn btn-ghost">See it work</a>
     </div>
   </div>
-
-  <div class="demo" aria-label="What a verified worker sees when a job comes in">
-    <div class="demo-top"><b>Jobs near you</b><span>2 open</span></div>
-
-    <article class="job">
-      <div class="job-head"><b>Errand</b><em>6 min ago</em></div>
-      <p class="job-where">Ocean Bay Estate, Lekki &middot; 500m away</p>
-      <p class="job-meta">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
-        Voice note attached
-      </p>
-      <div class="job-foot">
-        <div><div class="price">&#8358;1,500</div><div class="keep">You keep &#8358;1,275</div></div>
-        <span class="take">Accept</span>
-      </div>
-    </article>
-
-    <article class="job">
-      <div class="job-head"><b>Hairstylist</b><em>21 min ago</em></div>
-      <p class="job-where">Ajah &middot; 2.4km away &middot; Braids, today</p>
-      <p class="job-meta">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        You passed this skill test
-      </p>
-      <div class="job-foot">
-        <div><div class="price">&#8358;8,000</div><div class="keep">You keep &#8358;6,800</div></div>
-        <span class="take">Make offer</span>
-      </div>
-    </article>
-
-    <p class="demo-note">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F2B134" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
-      Every worker sees what they take home before they accept. No deductions anyone has to guess at.
-    </p>
+  <div class="glow"></div>
+  <div class="duo">
+    <div class="phone"><img src="/shots/home.jpg"  alt="The Izaron home screen, with Skill Experts and Errand side by side"></div>
+    <div class="phone"><img src="/shots/keep.jpg"  alt="A job showing a budget of 1,500 naira and a take home of 1,275 naira" loading="lazy"></div>
   </div>
+</section>
+
+<section class="row" id="errands"><div class="wrap">
+  <div class="copy">
+    <p class="kicker">Errands</p>
+    <h2>Say it. Don't type it.</h2>
+    <p>Record a voice note, drop a pin, add as many stops and agents as the job needs.</p>
+  </div>
+  <div class="phone"><img src="/shots/post.jpg"  alt="Posting an errand with a voice note, reference photos and thirteen agents at one location" loading="lazy"></div>
 </div></section>
 
-<section class="problem"><div class="wrap">
-  <blockquote>I paid a plumber &#8358;15,000 upfront from Instagram. He came, made it worse, and blocked my number.</blockquote>
-  <p class="attrib">An ordinary week in Lagos, repeated in every city where hiring runs on guesswork.</p>
-
-  <div class="faults">
-    <div>
-      <h3>Anyone can claim a trade</h3>
-      <p>A profile and a phone number are all it takes to call yourself an electrician. You find out otherwise once the money is gone.</p>
-    </div>
-    <div>
-      <h3>Paying first is the norm</h3>
-      <p>Transfer upfront and hope. There is no record of what was agreed and nobody to ask when it goes wrong.</p>
-    </div>
-    <div>
-      <h3>No consequence either way</h3>
-      <p>Good work earns nothing lasting and bad work costs nothing. The same people keep finding new customers.</p>
-    </div>
+<section class="row flip"><div class="wrap">
+  <div class="copy">
+    <p class="kicker">Fair by default</p>
+    <h2>They see what they keep.</h2>
+    <p>Every worker knows their take home before they accept. No deductions anybody has to guess at.</p>
   </div>
+  <div class="phone"><img src="/shots/keep.jpg"  alt="A job detail screen reading You keep 1,275 naira after 225 naira service fee" loading="lazy"></div>
 </div></section>
 
-<section class="sides"><div class="wrap">
-  <div class="side" id="errands">
-    <h2>Errands</h2>
-    <p>Buy what you need, collect what is waiting, queue where you cannot be. Record a voice note instead of typing an address, set what you will pay, and watch a verified agent take it.</p>
-    <div class="tags">
-      <span>Shopping</span><span>Pickup and drop-off</span><span>Documents</span>
-      <span>Queue waiting</span><span>Fuel</span><span>Laundry</span><span>Multiple stops</span>
-    </div>
+<section class="row" id="checks"><div class="wrap">
+  <div class="copy">
+    <p class="kicker">Verification</p>
+    <h2>Nobody works unchecked.</h2>
+    <p>Government ID, a matching selfie, a real address, a bank account in their own name, and a written test in their trade.</p>
   </div>
-  <div class="side" id="skills">
-    <h2>Skilled trades</h2>
-    <p>Six trades are live while we verify the rest, because a test we cannot stand behind is worth nothing. Every professional has passed a written test in the trade they are offering.</p>
-    <div class="tags">
-      <span>Electrician</span><span>Plumber</span><span>AC technician</span><span>Generator technician</span>
-      <span>Hairstylist</span><span>Cleaner</span><span class="soon">More in testing</span>
-    </div>
-  </div>
+  <div class="phone"><img src="/shots/becomepro.jpg"  alt="The professional onboarding checklist, with verification before any work" loading="lazy"></div>
 </div></section>
 
-<section class="check"><div class="wrap">
-  <div>
-    <h2 class="big">What we check before anyone reaches your door</h2>
-    <p class="say">Verification is the whole product. Everything else is a booking form that any two people could have built.</p>
+<section class="row flip" id="trades"><div class="wrap">
+  <div class="copy">
+    <p class="kicker">While it happens</p>
+    <h2>On the way. Arrived. Done.</h2>
+    <p>You follow every stage, message or call without sharing your number, and see proof when the work is finished.</p>
   </div>
-  <ul class="steps">
-    <li>
-      <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <div><b>Government ID</b><p>A national ID, driver's licence, voter's card or passport, read and recorded.</p></div>
-    </li>
-    <li>
-      <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <div><b>A selfie that matches it</b><p>Taken at sign-up, so the person on the document is the person at your gate.</p></div>
-    </li>
-    <li>
-      <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <div><b>A real address</b><p>Confirmed against a utility bill. Nobody works anonymously.</p></div>
-    </li>
-    <li>
-      <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <div><b>A bank account in their own name</b><p>Checked against their ID, so money cannot be moved through somebody else.</p></div>
-    </li>
-    <li>
-      <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <div><b>A test in their actual trade</b><p>Written, timed and specific. A plumber answers plumbing questions, and failing means no plumbing work.</p></div>
-    </li>
-  </ul>
+  <div class="phone"><img src="/shots/arrived.jpg"  alt="Live job tracking showing On the way, Arrived, In progress and Completed" loading="lazy"></div>
 </div></section>
 
-<section class="how" id="how"><div class="wrap">
-  <h2 class="big">Posting takes about a minute</h2>
-  <div class="track">
-    <div class="stepcard">
-      <div class="n">Step 1</div>
-      <h3>Say what you need</h3>
-      <p>Pick a trade or describe an errand. Record a voice note if typing is slower, add the address, set what you want to pay.</p>
-    </div>
-    <div class="stepcard">
-      <div class="n">Step 2</div>
-      <h3>Verified people answer</h3>
-      <p>Only people who passed the checks see your job. They accept your price or send you another. You choose who comes.</p>
-    </div>
-    <div class="stepcard">
-      <div class="n">Step 3</div>
-      <h3>Pay when it is done</h3>
-      <p>They mark the work finished and show you proof. You pay them directly, by transfer or cash. Nothing leaves your hands first.</p>
-    </div>
+<section class="row"><div class="wrap">
+  <div class="copy">
+    <p class="kicker">Payment</p>
+    <h2>Pay when it's done.</h2>
+    <p>No deposit. Nothing held. You pay the person who did the work, once you have seen it.</p>
   </div>
+  <div class="phone"><img src="/shots/done.jpg"  alt="A completed job, with the line the customer pays you when the job is done" loading="lazy"></div>
 </div></section>
 
-<section class="facts"><div class="wrap">
-  <div class="fact"><div class="num">&#8358;0</div><p>Paid before the work is done</p></div>
-  <div class="fact"><div class="num">5</div><p>Checks before anyone can work</p></div>
-  <div class="fact"><div class="num">7 days</div><p>To raise a problem after a job</p></div>
-  <div class="fact"><div class="num">~60s</div><p>To post a job or an errand</p></div>
+<section class="quote"><div class="wrap">
+  <blockquote>&ldquo;I paid him &#8358;15,000 upfront. He made it worse and blocked my number.&rdquo;</blockquote>
+  <cite>Why Izaron checks first and pays last.</cite>
+</div></section>
+
+<section class="stats"><div class="wrap">
+  <div><div class="stat">&#8358;0</div><p>Paid before the work is done</p></div>
+  <div><div class="stat">5</div><p>Checks before anyone can work</p></div>
+  <div><div class="stat">7 days</div><p>To raise a problem afterwards</p></div>
+  <div><div class="stat">60s</div><p>To post a job or an errand</p></div>
 </div></section>
 
 <section class="join" id="join"><div class="wrap">
-  <h2>Stop guessing who turns up.</h2>
-  <p>We are opening Lagos first. Leave your email and you will hear from us the day it is live.</p>
+  <h2>Know who is coming.</h2>
+  <p class="sub">Lagos first. Leave your email and you will hear from us the day it opens.</p>
   <form onsubmit="return joined(event)">
     <input type="email" placeholder="Your email address" aria-label="Your email address" required>
     <button type="submit" class="btn btn-main">Join the waitlist</button>
   </form>
-  <p class="fineprint">One email when we launch. Nothing else.</p>
+  <p class="fine">One email when we launch. Nothing else.</p>
 </div></section>
 
 <footer><div class="wrap">
   <div class="fcols">
-    <div>
-      <a href="/" class="mark">izaron</a>
-      <p>Verified errand agents and skill-tested professionals. Built in Nigeria, starting in Lagos.</p>
-    </div>
-    <div class="fcol">
-      <h4>Product</h4>
-      <a href="#errands">Errands</a>
-      <a href="#skills">Skilled trades</a>
-      <a href="#how">How it works</a>
-      <a href="#join">Waitlist</a>
-    </div>
-    <div class="fcol">
-      <h4>Legal</h4>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="/delete-account/">Delete account</a>
-    </div>
-    <div class="fcol">
-      <h4>Contact</h4>
-      <a href="mailto:info@izaronglobal.com">info@izaronglobal.com</a>
-      <a href="mailto:operations@izaronglobal.com">operations@izaronglobal.com</a>
-      <a href="mailto:legal@izaronglobal.com">legal@izaronglobal.com</a>
-    </div>
+    <div><a href="/" class="mark">izaron</a><p class="about">Verified errand agents and skill-tested professionals.</p></div>
+    <div class="fcol"><h4>Product</h4><a href="#errands">Errands</a><a href="#trades">Trades</a><a href="#checks">Verification</a><a href="#join">Waitlist</a></div>
+    <div class="fcol"><h4>Legal</h4><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete account</a></div>
+    <div class="fcol"><h4>Contact</h4><a href="mailto:info@izaronglobal.com">info@izaronglobal.com</a><a href="mailto:operations@izaronglobal.com">operations@izaronglobal.com</a><a href="mailto:legal@izaronglobal.com">legal@izaronglobal.com</a></div>
   </div>
-  <div class="fbase">
-    <span>&copy; 2026 Izaron. All rights reserved.</span>
-    <span>15 Brent Street, Galadimawa, Abuja, Nigeria</span>
-  </div>
+  <div class="fbase"><span>&copy; 2026 Izaron. All rights reserved.</span><span>15 Brent Street, Galadimawa, Abuja, Nigeria</span></div>
 </div></footer>
 
 <script>
-(function(){
-  var nav=document.querySelector('.nav');
-  var set=function(){nav.classList.toggle('stuck',window.scrollY>24)};
-  set();addEventListener('scroll',set,{passive:true});
-})();
-function joined(e){
-  e.preventDefault();
-  var b=e.target.querySelector('button');
-  b.textContent='You are on the list';
-  b.style.background='#4ADE80';
-  b.disabled=true;
-  e.target.querySelector('input').disabled=true;
-  return false;
-}
+(function(){var n=document.querySelector('.nav'),s=function(){n.classList.toggle('stuck',scrollY>24)};s();addEventListener('scroll',s,{passive:true})})();
+function joined(e){e.preventDefault();var b=e.target.querySelector('button');b.textContent='You are on the list';b.style.background='#4ADE80';b.disabled=true;e.target.querySelector('input').disabled=true;return false}
 </script>
 </body>
 </html>
