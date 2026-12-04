@@ -55,10 +55,27 @@ h1{font-size:clamp(50px,8.4vw,112px);max-width:11ch;margin:0 auto 26px}
 .btn-ghost:hover{background:rgba(47,33,80,.05)}
 
 /* phones */
-.phone{position:relative;border-radius:40px;padding:7px;background:linear-gradient(170deg,#3B2B63,#241A40 48%,#3B2B63);box-shadow:0 30px 70px rgba(47,33,80,.22),0 4px 14px rgba(47,33,80,.1)}
-.phone img{display:block;width:100%;height:auto;border-radius:33px}
-.duo{display:flex;justify-content:center;align-items:flex-end;gap:0;padding-bottom:0}
-.duo{gap:22px}
+.phone{position:relative;border-radius:14.5%/7%;padding:1.45%;
+  background:linear-gradient(142deg,#9A93A6 0%,#3C3844 9%,#2A2731 26%,#55505F 49%,#262430 74%,#3E3A47 90%,#8E8799 100%);
+  box-shadow:0 2px 2px rgba(255,255,255,.26) inset,0 -2px 3px rgba(0,0,0,.4) inset,
+             0 34px 60px -18px rgba(29,19,54,.42),0 10px 22px -10px rgba(29,19,54,.26)}
+.screen{position:relative;border-radius:12.6%/6.1%;overflow:hidden;background:#0B0A0F;
+  box-shadow:0 0 0 1.5px #16141C}
+.screen img{display:block;width:100%;height:auto}
+.island{position:absolute;top:1.9%;left:50%;transform:translateX(-50%);width:30%;height:3.25%;
+  background:#08070B;border-radius:999px;z-index:2}
+.btn-l,.btn-r{position:absolute;background:linear-gradient(90deg,#2B2833,#6A6475 55%,#302C39);border-radius:2px}
+.btn-l{left:-1.6px;width:2.6px}
+.btn-r{right:-1.6px;width:2.6px;background:linear-gradient(270deg,#2B2833,#6A6475 55%,#302C39)}
+.b1{top:17%;height:3.1%}.b2{top:23%;height:6%}.b3{top:30.6%;height:6%}
+.br{top:23.6%;height:9.4%}
+.duo{display:flex;justify-content:center;align-items:flex-end;gap:22px;padding-bottom:0}
+.duo .phone{will-change:transform}
+@media(hover:hover) and (pointer:fine){
+  .duo .phone{cursor:grab;touch-action:none}
+  .duo .phone.held{cursor:grabbing}
+  .duo .phone.spring{transition:transform .72s cubic-bezier(.17,.89,.32,1.28)}
+}
 .duo .phone{width:316px;flex:none}
 .duo .phone:first-child{transform:translateX(16px) rotate(-3.5deg);z-index:2}
 .duo .phone:last-child{transform:translateX(-16px) rotate(3.5deg) translateY(-26px);z-index:1}
@@ -154,8 +171,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   </div>
   <div class="glow"></div>
   <div class="duo">
-    <div class="phone"><img src="/shots/home.jpg"  alt="The Izaron home screen, with Skill Experts and Errand side by side"></div>
-    <div class="phone"><img src="/shots/keep.jpg"  alt="A job showing a budget of 1,500 naira and a take home of 1,275 naira" loading="lazy"></div>
+    <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/home.jpg" alt="The Izaron home screen, with Skill Experts and Errand side by side"></div></div>
+    <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/keep.jpg" alt="A job showing a budget of 1,500 naira and a take home of 1,275 naira" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -165,7 +182,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>Say it. Don't type it.</h2>
     <p>Record a voice note, drop a pin, add as many stops and agents as the job needs.</p>
   </div>
-  <div class="phone"><img src="/shots/post.jpg"  alt="Posting an errand with a voice note, reference photos and thirteen agents at one location" loading="lazy"></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/post.jpg" alt="Posting an errand with a voice note, reference photos and thirteen agents at one location" loading="lazy"></div></div>
 </div></section>
 
 <section class="row flip"><div class="wrap">
@@ -174,7 +191,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>They see what they keep.</h2>
     <p>Every worker knows their take home before they accept. No deductions anybody has to guess at.</p>
   </div>
-  <div class="phone"><img src="/shots/keep.jpg"  alt="A job detail screen reading You keep 1,275 naira after 225 naira service fee" loading="lazy"></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/keep.jpg" alt="A job detail screen reading You keep 1,275 naira after 225 naira service fee" loading="lazy"></div></div>
 </div></section>
 
 <section class="row" id="checks"><div class="wrap">
@@ -183,7 +200,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>Nobody works unchecked.</h2>
     <p>Government ID, a matching selfie, a real address, a bank account in their own name, and a written test in their trade.</p>
   </div>
-  <div class="phone"><img src="/shots/becomepro.jpg"  alt="The professional onboarding checklist, with verification before any work" loading="lazy"></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/becomepro.jpg" alt="The professional onboarding checklist, with verification before any work" loading="lazy"></div></div>
 </div></section>
 
 <section class="row flip" id="trades"><div class="wrap">
@@ -192,7 +209,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>On the way. Arrived. Done.</h2>
     <p>You follow every stage, message or call without sharing your number, and see proof when the work is finished.</p>
   </div>
-  <div class="phone"><img src="/shots/arrived.jpg"  alt="Live job tracking showing On the way, Arrived, In progress and Completed" loading="lazy"></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/arrived.jpg" alt="Live job tracking showing On the way, Arrived, In progress and Completed" loading="lazy"></div></div>
 </div></section>
 
 <section class="row"><div class="wrap">
@@ -201,7 +218,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <h2>Pay when it's done.</h2>
     <p>No deposit. Nothing held. You pay the person who did the work, once you have seen it.</p>
   </div>
-  <div class="phone"><img src="/shots/done.jpg"  alt="A completed job, with the line the customer pays you when the job is done" loading="lazy"></div>
+  <div class="phone"><span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r br"></span><div class="screen"><span class="island"></span><img src="/shots/done.jpg" alt="A completed job, with the line the customer pays you when the job is done" loading="lazy"></div></div>
 </div></section>
 
 <section class="quote"><div class="wrap">
@@ -238,6 +255,33 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <script>
 (function(){var n=document.querySelector('.nav'),s=function(){n.classList.toggle('stuck',scrollY>24)};s();addEventListener('scroll',s,{passive:true})})();
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.querySelectorAll('.duo .phone').forEach(function(el){
+    var home=getComputedStyle(el).transform, dx=0, dy=0, sx=0, sy=0, on=false;
+    el.addEventListener('pointerdown',function(e){
+      on=true; sx=e.clientX-dx; sy=e.clientY-dy;
+      el.classList.add('held'); el.classList.remove('spring');
+      el.style.zIndex=9; el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!on) return;
+      dx=e.clientX-sx; dy=e.clientY-sy;
+      var lim=190;
+      dx=Math.max(-lim,Math.min(lim,dx)); dy=Math.max(-lim,Math.min(lim,dy));
+      el.style.transform=home+' translate('+dx+'px,'+dy+'px)';
+    });
+    var rest=function(){
+      if(!on) return;
+      on=false; dx=0; dy=0;
+      el.classList.remove('held'); el.classList.add('spring');
+      el.style.transform=home;
+      setTimeout(function(){el.style.zIndex=''},760);
+    };
+    el.addEventListener('pointerup',rest); el.addEventListener('pointercancel',rest);
+  });
+})();
 function joined(e){e.preventDefault();var b=e.target.querySelector('button');b.textContent='You are on the list';b.style.background='#1F9D55';b.disabled=true;e.target.querySelector('input').disabled=true;return false}
 </script>
 </body>
