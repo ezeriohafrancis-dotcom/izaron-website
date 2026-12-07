@@ -122,9 +122,10 @@ h1{font-size:clamp(50px,8.4vw,112px);max-width:11ch;margin:0 auto 26px}
 .join h2{font-size:clamp(34px,5.2vw,66px);max-width:19ch;margin:0 auto 20px}
 .join .sub{font-size:18px;color:var(--tx2);max-width:44ch;margin:0 auto 38px;line-height:1.5}
 form{display:flex;gap:11px;max-width:480px;margin:0 auto}
-input[type=email]{flex:1;min-width:0;font-family:var(--body);font-size:15.5px;color:var(--tx);background:var(--paper2);border:1px solid var(--edge2);border-radius:999px;padding:15px 24px;outline:none}
-input[type=email]::placeholder{color:var(--tx3)}
-input[type=email]:focus{border-color:var(--plum)}
+input[type=tel]{flex:1;min-width:0;font-family:var(--body);font-size:15.5px;color:var(--tx);background:var(--paper2);border:1px solid var(--edge2);border-radius:999px;padding:15px 24px;outline:none}
+input[type=tel]::placeholder{color:var(--tx3)}
+input[type=tel]:focus{border-color:var(--plum)}
+.msg{min-height:20px;margin:12px auto 0;font-size:14px;color:#A6361F;max-width:480px}
 .fine{font-size:13px;color:var(--tx3);margin-top:16px}
 
 /* footer */
@@ -252,10 +253,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <h2>You will hire somebody this month.</h2>
   <p class="sub">A plumber, a driver, somebody to stand in a queue for you. The only question is whether anyone checked them first.</p>
   <form onsubmit="return joined(event)">
-    <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+    <input type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" aria-label="Your phone number" required>
     <button type="submit" class="btn btn-main">Join the waitlist</button>
   </form>
-  <p class="fine">Lagos first. One email when we open. Nothing else, ever.</p>
+  <p class="msg" role="status" aria-live="polite"></p>
+  <p class="fine">Lagos first. One message when we open. Nothing else, ever.</p>
 </div></section>
 
 <footer><div class="wrap">
@@ -301,7 +303,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     el.addEventListener('pointerup',rel); el.addEventListener('pointercancel',rel);
   });
 })();
-function joined(e){e.preventDefault();var b=e.target.querySelector('button');b.textContent='You are on the list';b.style.background='#1F9D55';b.disabled=true;e.target.querySelector('input').disabled=true;return false}
+function joined(e){
+  e.preventDefault();
+  var f=e.target,b=f.querySelector('button'),i=f.querySelector('input'),
+      n=document.querySelector('#join .msg'),v=i.value.trim();
+  n.textContent='';b.disabled=true;b.textContent='One moment';
+  fetch('https://jepansjeanidschgiwby.supabase.co/functions/v1/join-waitlist',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({phone:v})
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.ok){b.textContent='You are on the list';b.style.background='#1F9D55';i.disabled=true;return}
+    n.textContent=(d&&d.code==='TOO_MANY')
+      ? 'Too many tries from here. Try again later.'
+      : 'Check the number and try again.';
+    b.disabled=false;b.textContent='Join the waitlist';
+  }).catch(function(){
+    n.textContent='No connection. Try again.';
+    b.disabled=false;b.textContent='Join the waitlist';
+  });
+  return false
+}
 </script>
 </body>
 </html>
